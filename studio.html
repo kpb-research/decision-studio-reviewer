@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:,">
+  <title>Decision studio · KPB Research</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.mjs"></script>
+</head>
+<body>
+<!-- mast -->
+<main class="wrap studio" id="main" tabindex="-1">
+  <header class="opening">
+    <div><p class="eyebrow">Decision studio · Hypothetical</p>
+    <h1>Is the extra check <em>worth it?</em></h1></div>
+    <p>A shop needs a reliable comparison of supplier quotes. Would you prefer an AI draft you check yourself, or a checked result you still need to review?</p>
+  </header>
+  <p id="waiting">The studio needs JavaScript and local verification. If it cannot load, read the included README.</p>
+  <div id="failure" hidden role="alert">
+    This comparison is unavailable. Check that the address is complete and your browser allows local verification and history.
+    <a href="studio.html">Start a fresh example</a>; use the included README for the assumptions.
+  </div>
+  <section id="workspace" hidden aria-label="Compare one job">
+    <div class="bench">
+      <div class="slip">
+        <div class="slip-head"><span>Expected net value · USD</span><strong id="mode"></strong></div>
+        <div id="outcome">
+          <h2 id="verdict"></h2>
+          <div class="scores">
+            <div><span>A &nbsp; Draft</span><strong id="net-a"></strong></div>
+            <div><span>B &nbsp; Checked</span><strong id="net-b"></strong></div>
+          </div>
+          <svg id="plot" role="img" aria-label="Net values on a shared dollar scale" viewBox="0 0 440 85">
+            <text x="0" y="25">A</text><text x="0" y="66">B</text>
+            <rect y="8" height="20" fill="#9ac5b4" id="bar-a"/>
+            <rect y="49" height="20" fill="#ffc080" id="bar-b"/>
+            <path id="zero" stroke="white" stroke-width="2"/>
+          </svg>
+          <p class="difference">Checked minus Draft <strong id="gap"></strong></p>
+          <p id="threshold"></p>
+          <div class="sensitivity">
+            <label for="chance">Checked · chance of usable work <strong id="pct"></strong></label>
+            <input id="chance" autocomplete="off" type="range" min="0" max="100" step="1" value="95">
+          </div>
+          <div class="switch">
+            <h3>How long can you spend checking?</h3>
+            <p id="time-now"></p>
+            <p id="windows"></p>
+            <div id="experiments" role="group" aria-label="Try another Checked review time. Only this input changes.">
+              <button type="button"></button>
+              <button type="button"></button>
+              <button type="button"></button>
+            </div>
+          </div>
+        </div>
+        <p id="incomplete" hidden>Finish the marked inputs to compare both paths. Missing values stay unknown.</p>
+      </div>
+      <div class="workpaper">
+        <p class="label">Change the assumptions</p>
+        <p>Use fictional figures only. Try 73% for Checked, then change your review time. Zero is a value. Leave a field blank if you don’t know.</p>
+        <form id="assumptions" autocomplete="off">
+          <div class="joint">
+            <div data-input="0">Value if usable</div>
+            <div data-input="1">Value of your time</div>
+          </div>
+          <div class="duo labels"><span></span><strong>A · Draft<small>30 days of access</small></strong><strong>B · Checked<small>3 days of access</small></strong></div>
+          <div class="duo"><span>Service fee</span><div data-input="2">Draft fee</div><div data-input="6">Checked fee</div></div>
+          <div class="duo"><span>Your review</span><div data-input="3">Draft review</div><div data-input="7">Checked review</div></div>
+          <div class="duo"><span>Chance usable</span><div data-input="4">Draft usable</div><div data-input="8">Checked usable</div></div>
+          <details id="provider">
+            <summary>Can the provider cover delivery?</summary>
+            <p>Set the estimated cost of serving each purchase. A fee above that cost leaves a contribution toward overhead. It says nothing about overall profit.</p>
+            <div class="duo"><span>Delivery</span><div data-input="5">Draft delivery</div><div data-input="9">Checked delivery</div></div>
+            <div class="duo"><span>Contribution</span><strong id="pa"></strong><strong id="pb"></strong></div>
+            <p>Delivery cost changes the provider’s position only. These invented prices and costs describe no current offer.</p>
+          </details>
+        </form>
+        <div class="revision-line"><strong id="revision"></strong><button type="button" id="reset">Reset example</button></div>
+        <p class="row-note">Revisions stay in the address, including the figures. Use fictional inputs. Reload or Back drops uncommitted edits.</p>
+        <div id="status" role="status" aria-atomic="true"></div>
+        <div class="actions"><button class="button" id="commit" aria-disabled="true">Save revision <i class="arrow" aria-hidden="true"></i></button>
+        <button id="undo" disabled>Discard edits</button></div>
+      </div>
+    </div>
+    <section class="ledger" id="ledger">
+      <div>
+        <p class="label">One order · Model 1</p>
+        <h2>What changed?</h2>
+        <p id="split"></p>
+        <p id="delta"></p>
+        <ul id="edits"></ul>
+        <p id="retained"></p>
+        <p>The comparison counts only this job against the full fee. If the result is too late or unusable, its benefit is zero. You always pay the fee and spend the review time.</p>
+      </div>
+      <div>
+        <table>
+          <caption>How the two paths add up · USD</caption>
+          <thead><tr><th scope="col">Per job</th><th scope="col">Draft</th><th scope="col">Checked</th></tr></thead>
+          <tbody id="lines"></tbody>
+        </table>
+        <p>Value × chance of usable work, less the fee and active minutes × hourly value ÷ 60. Round expected benefit and time cost separately to the nearest cent, halves up.</p>
+        <p>Active minutes represent effort once. Only the risk of an unusable result is modeled. A higher estimate can still mean a loss.</p>
+      </div>
+    </section>
+  </section>
+  <section class="ledger portable" id="portable" hidden>
+    <div>
+      <p class="label">Keep your work</p>
+      <h2>Take the comparison with you.</h2>
+      <p id="export-note" role="status"></p>
+      <div class="actions"><a id="report" class="button" hidden>Save printable HTML</a><a id="json" class="text-link" hidden>Save JSON</a><button type="button" id="retry" hidden>Retry downloads</button></div>
+      <details id="integrity" hidden><summary>Verify this revision</summary>
+        <p>Compare the payload SHA-256 with a trusted copy of the same revision. An internally consistent file cannot prove authorship or accuracy.</p>
+        <code id="fingerprint"></code>
+      </details>
+    </div>
+    <div>
+      <h3>Reopen a comparison</h3>
+      <p>Choose the studio JSON saved with your report. Check the scenario and revision before opening it. The file stays on this device.</p>
+      <label for="open-file">Studio JSON · up to 8 KiB</label>
+      <input type="file" autocomplete="off" id="open-file" accept=".json,application/json">
+      <p id="inspection" role="status"></p>
+      <div class="actions" id="offer" hidden>
+        <button class="button" id="accept">Open this revision</button>
+        <button id="cancel">Cancel</button>
+      </div>
+    </div>
+  </section>
+  <section class="boundary">
+    <h2>What could change the economics?</h2>
+    <p>Kukuh’s proposal separates the price of computing capacity from how that capacity is used. A system could spend more on difficult work at the outset, keep a sound result, then stop unless a different approach justifies another attempt.</p>
+    <p>Coding agents built this illustration of Kukuh’s idea using hypothetical figures. It measures no real service, runs no AI and makes no purchasing recommendation.</p>
+  </section>
+</main>
+<!-- footer -->
+</body></html>
